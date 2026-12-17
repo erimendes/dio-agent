@@ -1,142 +1,53 @@
-# 🤖 DIO Agent
+# Análise de Vulnerabilidades (DIO Agent)
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+Esta pasta documenta a skill de segurança defensiva criada para transformar o **DIO Agent** em um mentor de cibersegurança. O roteiro completo de análise, perguntas de contexto e regras defensivas está em [`SKILL.md`](SKILL.md).
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+## Por que esta especialização foi criada
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+Em vez de apenas apontar falhas ou entregar código pronto para copiar, esta especialização faz o agente atuar como um profissional de AppSec: ele **entende o contexto primeiro**, avalia **impacto, probabilidade e severidade** e orienta a correção da causa raiz, mantendo o foco em aprendizado ativo e segurança defensiva.
 
----
+## O que a skill faz
 
-## ✨ Três palavras para começar
+- Conduz análises de vulnerabilidades em código e cenários de infraestrutura fazendo perguntas de contexto antes de sugerir comandos ou correções.
+- Separa **falhas confirmadas** de **hipóteses** e de riscos que dependem do ambiente.
+- Avalia **impacto, probabilidade e severidade** de forma estruturada (ex.: técnica do MITRE ATT&CK, tríade CIA e boas práticas).
+- Prioriza correções na causa raiz e validação segura, com limites éticos claros (apenas ambientes próprios ou autorizados; sem orientar ataques a terceiros, interrupção de serviços ou ocultação de atividade).
+- Preserva o aprendizado em desafios e estudos, oferecendo dicas e perguntas orientadoras em vez de respostas prontas.
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+## Arquivos criados e alterados
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+| Arquivo | O que faz |
+|---------|-----------|
+| [`SKILL.md`](SKILL.md) | Roteiro de análise, perguntas de contexto, classificação de risco, correção e limites de segurança. |
+| [`README.md`](README.md) | Visão geral da skill, instruções de uso, materiais relacionados e execução dos testes. |
+| [`security-basics.md`](../../agent/knowledge/security-basics.md) | Base de conhecimento com conceitos de vulnerabilidade, ameaça, risco, tríade CIA (Confidencialidade, Integridade e Disponibilidade) e boas práticas. |
+| [`persona.md`](../../agent/persona.md) | Ajuste na persona para que o agente adote postura de mentor de cibersegurança e pergunte o contexto antes de agir. |
+| [`AGENTS.md`](../../AGENTS.md) | Linha adicionada na tabela de skills para que o agente saiba exatamente quando acionar esta habilidade. |
+| [`app.py`](../../agent/app.py) | Exemplo local de login corrigido, com consulta SQL parametrizada e verificação de senhas com `PBKDF2-HMAC-SHA256`. |
+| [`test_app.py`](../../tests/test_app.py) | Testes automatizados locais do exemplo de login e da verificação de senha. |
 
----
+## Como usar no harness (Hermes)
 
-## 🚀 Comece em 3 passos
+1. Abra um terminal **na pasta raiz do repositório** (se aberto em outro diretório, o harness não carrega os arquivos locais).
+2. Execute o `hermes` para que ele carregue automaticamente as instruções de [`AGENTS.md`](../../AGENTS.md), a persona e a base de conhecimento.
+3. O DIO Agent identifica sozinho quando esta skill é relevante — não é necessário ativá-la manualmente.
 
-### 1️⃣ Instale um harness
+Para uma análise mais precisa, compartilhe o trecho de código ou cenário e informe quem pode acessá-lo, como é usado e quais dados estão envolvidos. **Nunca envie senhas, tokens, chaves ou dados pessoais reais.**
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+### Exemplo de pedido
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+> Revise este trecho do meu código. Antes de sugerir correções, faça as perguntas de contexto necessárias. Depois, separe falhas confirmadas de hipóteses, avalie impacto, probabilidade e severidade e sugira uma correção segura.
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+## Melhoria implementada
 
-Baixe este repositório do jeito mais simples para você:
+Além de reproduzir o fluxo base (identificação e correção de SQL Injection com validação em código de laboratório), este projeto implementa:
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+- **Validação automatizada local (`test_app.py`)** garantindo que a correção do `app.py` mitiga tentativas de injeção SQL e mantém o hash de senhas seguro com *salts* distintos.
+- *(Opcional: adicione aqui outra melhoria que você tenha feito, como padronização de saída com tabela de impacto/probabilidade/severidade, novo cenário de servidor Ubuntu ou checklist DevSecOps).*
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+## Executar os testes do exemplo
 
-### 3️⃣ Converse
+Na raiz do repositório, execute:
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
-
----
-
-## 🧩 As skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
-
----
-
-## 🔄 Mantenha o DIO Agent atualizado
-
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
-
----
-
-## 🤝 Contribua
-
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
-
----
-
-## 💬 Sobre este projeto
-
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+```bash
+python -m unittest discover -s tests -v
