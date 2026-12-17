@@ -2,6 +2,8 @@
 
 O agente foi atualizado com a skill de segurança defensiva criada para transformar o **DIO Agent** em um mentor de cibersegurança. O roteiro completo de análise, perguntas de contexto e regras defensivas está em [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md).
 
+**Repositório Base:** https://github.com/digitalinnovationone/dio-agent
+
 ## Por que esta especialização foi criada
 
 Em vez de apenas apontar falhas ou entregar código pronto para copiar, esta especialização faz o agente atuar como um profissional de AppSec: ele **entende o contexto primeiro**, avalia **impacto, probabilidade e severidade** e orienta a correção da causa raiz, mantendo o foco em aprendizado ativo e segurança defensiva.
